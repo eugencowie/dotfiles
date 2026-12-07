@@ -38,6 +38,7 @@
     ai._.codex
     ai._.claude
     ai._.ccusage
+    ai._.agent-mcps
     ai._.t3code
     ai._.comfyui
 
