@@ -16,6 +16,7 @@
           paths = [ pkgs.gh ];
           nativeBuildInputs = [ pkgs.makeWrapper ];
           postBuild = "wrapProgram $out/bin/gh --set DBUS_SESSION_BUS_ADDRESS unix:path=/nonexistent";
+          meta.mainProgram = "gh";
         };
       };
     };
