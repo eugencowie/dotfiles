@@ -25,6 +25,7 @@
     })
     vcs._.github
     vcs._.gitlab
+    tracker._.redmine
     ai._.claude
 
   ];
