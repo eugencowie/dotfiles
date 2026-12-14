@@ -25,6 +25,15 @@ run = "nix flake update"
 description = "Update lock file using GitHub token"
 run = ['nix flake update --option access-tokens "github.com=$(nix run --inputs-from . nixpkgs#gh -- auth token)"']
 
+[tasks."update:packages"]
+description = "Update custom packages to their latest release"
+run = '''
+set -e
+for dir in packages/*/; do
+  nix run --inputs-from . nixpkgs#nix-update -- --flake "$(basename "$dir")"
+done
+'''
+
 [tasks.hardware]
 description = "Regenerate hardware configuration for this machine"
 run = [
