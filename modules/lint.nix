@@ -1,11 +1,10 @@
 {
   perSystem = { pkgs, ... }: {
 
-    # jactionlint 2.4.0's runner-label test fixtures still list macos-14, which
-    # its own rules treat as retired since 2026-11-02, so its test suite fails
-    # on any build after that date. Fixed upstream in 2.5.0; drop this override
-    # once nixpkgs ships it.
-    packages.jactionlint = pkgs.jactionlint.overrideAttrs { doCheck = false; };
+    # arbitre's node_action_pre_post_state test downloads Node.js, which the Nix
+    # sandbox blocks, so building it with tests fails as of 3.1.0. Drop this
+    # override once nixpkgs#arbitre builds or is cached.
+    packages.arbitre = pkgs.arbitre.overrideAttrs { doCheck = false; };
 
   };
 }
