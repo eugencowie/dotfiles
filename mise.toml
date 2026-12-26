@@ -2,9 +2,9 @@
 description = "Run static linters"
 run = [
   "nix run --inputs-from . nixpkgs#deadnix -- --fail --exclude hardware -- .",
-  # Uses the jactionlint override in modules/lint.nix; switch back to
-  # nixpkgs#jactionlint when that override is dropped.
-  "nix shell .#jactionlint --inputs-from . nixpkgs#shellcheck -c jactionlint"
+  # Uses the arbitre override in modules/lint.nix; switch back to
+  # nixpkgs#arbitre when that override is dropped.
+  "nix shell .#arbitre --inputs-from . nixpkgs#shellcheck -c arbitre"
 ]
 
 [tasks.codegen]
